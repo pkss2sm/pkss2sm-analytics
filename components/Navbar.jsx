@@ -3,7 +3,10 @@ import Link from 'next/link';
 
 export default function Navbar() {
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-rose-950/60 bg-[#0d0407]/95 backdrop-blur-md">
+    <header 
+      suppressHydrationWarning={true} 
+      className="sticky top-0 z-50 w-full border-b border-rose-950/60 bg-[#0d0407]/95 backdrop-blur-md"
+    >
       {/* Hidden checkbox for reliable mobile toggle */}
       <input type="checkbox" id="mobile-menu-toggle" className="peer hidden" />
 
@@ -11,42 +14,51 @@ export default function Navbar() {
       <div className="w-full px-6 md:px-12 py-4 flex justify-between items-center relative z-20">
         
         {/* Brand Logo & Name */}
-      <div className="flex items-center gap-3">
-        {/* Custom SVG Data/Analytics Node Logo */}
-        <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-600/30 to-red-600/20 border border-rose-500/40 flex items-center justify-center shadow-lg shadow-rose-950/50 backdrop-blur-sm">
-          <svg className="w-5 h-5 text-rose-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
-            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
-            <line x1="12" y1="22.08" x2="12" y2="12"></line>
-          </svg>
+        <div className="flex items-center gap-3">
+          {/* Custom SVG Data/Analytics Node Logo */}
+          <div 
+            suppressHydrationWarning={true}
+            className="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-600/30 to-red-600/20 border border-rose-500/40 flex items-center justify-center shadow-lg shadow-rose-950/50 backdrop-blur-sm"
+          >
+            <svg 
+              suppressHydrationWarning={true}
+              className="w-5 h-5 text-rose-400" 
+              viewBox="0 0 24 24" 
+              fill="none" 
+              stroke="currentColor" 
+              strokeWidth="2" 
+              strokeLinecap="round" 
+              strokeLinejoin="round"
+            >
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+              <line x1="12" y1="22.08" x2="12" y2="12"></line>
+            </svg>
+          </div>
+
+          {/* লোগো সেকশন */}
+          <Link href="/" className="flex flex-col group cursor-pointer">
+            <div className="flex items-center gap-1 text-2xl font-extrabold tracking-wider">
+              <span className="bg-gradient-to-r from-slate-200 via-blue-400 to-slate-400 bg-clip-text text-transparent drop-shadow-sm">
+                PKSS
+              </span>
+              <span className="text-[#ff5722] font-black text-xl px-0.5 animate-pulse">
+                2
+              </span>
+              <span className="bg-gradient-to-r from-cyan-400 via-teal-300 to-blue-500 bg-clip-text text-transparent drop-shadow-md">
+                SM
+              </span>
+            </div>
+            <span className="text-[9px] tracking-[0.2em] text-zinc-400 font-medium uppercase">
+              Analytics
+            </span>
+          </Link>
         </div>
 
-        {/* লোগো সেশন (আপনার নতুন ডিজাইন আইডিয়া অনুযায়ী) */}
-        <Link href="/" className="flex flex-col group cursor-pointer">
-          <div className="flex items-center gap-1 text-2xl font-extrabold tracking-wider">
-            {/* PKSS অংশ - মেটালিক ও ডিপ ব্লু গ্রেডিয়েন্ট */}
-            <span className="bg-gradient-to-r from-slate-200 via-blue-400 to-slate-400 bg-clip-text text-transparent drop-shadow-sm">
-              PKSS
-            </span>
-            {/* মাঝখানের '2' এবং গ্রাফিক্যাল নোট */}
-            <span className="text-[#ff5722] font-black text-xl px-0.5 animate-pulse">
-              2
-            </span>
-            {/* SM অংশ - সায়ান ও ডিপ ব্লু গ্লো ইফেক্ট */}
-            <span className="bg-gradient-to-r from-cyan-400 via-teal-300 to-blue-500 bg-clip-text text-transparent drop-shadow-md">
-              SM
-            </span>
-          </div>
-          {/* সাব-টাইটেল বা ট্যাগলাইন */}
-          <span className="text-[9px] tracking-[0.2em] text-zinc-400 font-medium uppercase">
-            Analytics
-          </span>
-        </Link>
-      </div>
-
-        {/* Desktop Navigation Links (Full Width View for Laptops/Tablets) */}
+        {/* Desktop Navigation Links */}
         <nav className="hidden md:flex gap-10 text-sm font-medium text-rose-200/70">
           <Link href="/" className="hover:text-rose-400 transition">Home</Link>
+          <Link href="/docs" className="hover:text-rose-400 transition">Documentation</Link>
           <Link href="/services" className="hover:text-rose-400 transition">Services</Link>
           <Link href="/portfolio" className="hover:text-rose-400 transition">Portfolio</Link>
           <Link href="/contact" className="hover:text-rose-400 transition">Contact</Link>
@@ -59,18 +71,28 @@ export default function Navbar() {
           </Link>
         </div>
 
-        {/* Mobile Toggle Button (Visible only on mobile/small screen) */}
+        {/* Mobile Toggle Button */}
         <div className="md:hidden flex items-center">
           <label
             htmlFor="mobile-menu-toggle"
             className="text-rose-200 hover:text-rose-400 p-2.5 rounded-xl bg-rose-950/40 border border-rose-900/55 flex items-center justify-center cursor-pointer select-none active:scale-95 transition"
           >
-            {/* Hamburger Icon */}
-            <svg className="w-6 h-6 block peer-checked:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg 
+              suppressHydrationWarning={true}
+              className="w-6 h-6 block peer-checked:hidden" 
+              fill="none" 
+              stroke="currentColor" 
+              viewBox="0 0 24 24"
+            >
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
-            {/* Close Icon (Shows when checked) */}
-            <svg className="w-6 h-6 hidden peer-checked:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg 
+              suppressHydrationWarning={true}
+              className="w-6 h-6 hidden peer-checked:block" 
+              fill="none" 
+              stroke="currentColor" 
+              viewBox="0 0 24 24"
+            >
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
             </svg>
           </label>
@@ -85,6 +107,12 @@ export default function Navbar() {
             className="text-rose-200 hover:text-rose-400 text-base font-medium py-2.5 px-2 rounded-lg hover:bg-rose-950/35 transition border-b border-rose-950/30"
           >
             Home
+          </Link>
+          <Link
+            href="/docs"
+            className="text-rose-200 hover:text-rose-400 text-base font-medium py-2.5 px-2 rounded-lg hover:bg-rose-950/35 transition border-b border-rose-950/30"
+          >
+            Documentation
           </Link>
           <Link
             href="/services"

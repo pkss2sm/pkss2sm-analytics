@@ -19,8 +19,7 @@ export default function Home() {
       {/* 3. Random Periodic Floating ML & Statistics Graphics */}
       <FloatingMetrics />
 
-      {/* Navbar */}
-      <Navbar />
+      
       
       {/* Hero Section */}
       <section className="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-6 py-20 max-w-5xl mx-auto">
@@ -62,8 +61,7 @@ export default function Home() {
         <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-orange-500/40 to-transparent" />
       </div>
 
-      {/* Footer Integration */}
-      <Footer />
+      
 
     </main>
   );
