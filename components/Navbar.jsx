@@ -2,6 +2,12 @@
 import Link from 'next/link';
 
 export default function Navbar() {
+  // মোবাইল মেনু বন্ধ করার ফাংশন
+  const closeMobileMenu = () => {
+    const checkbox = document.getElementById('mobile-menu-toggle');
+    if (checkbox) checkbox.checked = false;
+  };
+
   return (
     <header 
       suppressHydrationWarning={true} 
@@ -37,7 +43,7 @@ export default function Navbar() {
           </div>
 
           {/* লোগো সেকশন */}
-          <Link href="/" className="flex flex-col group cursor-pointer">
+          <Link href="/" onClick={closeMobileMenu} className="flex flex-col group cursor-pointer">
             <div className="flex items-center gap-1 text-2xl font-extrabold tracking-wider">
               <span className="bg-gradient-to-r from-slate-200 via-blue-400 to-slate-400 bg-clip-text text-transparent drop-shadow-sm">
                 PKSS
@@ -104,30 +110,35 @@ export default function Navbar() {
         <div className="flex flex-col gap-3 py-6">
           <Link
             href="/"
+            onClick={closeMobileMenu}
             className="text-rose-200 hover:text-rose-400 text-base font-medium py-2.5 px-2 rounded-lg hover:bg-rose-950/35 transition border-b border-rose-950/30"
           >
             Home
           </Link>
           <Link
             href="/docs"
+            onClick={closeMobileMenu}
             className="text-rose-200 hover:text-rose-400 text-base font-medium py-2.5 px-2 rounded-lg hover:bg-rose-950/35 transition border-b border-rose-950/30"
           >
             Documentation
           </Link>
           <Link
             href="/services"
+            onClick={closeMobileMenu}
             className="text-rose-200 hover:text-rose-400 text-base font-medium py-2.5 px-2 rounded-lg hover:bg-rose-950/35 transition border-b border-rose-950/30"
           >
             Services
           </Link>
           <Link
             href="/portfolio"
+            onClick={closeMobileMenu}
             className="text-rose-200 hover:text-rose-400 text-base font-medium py-2.5 px-2 rounded-lg hover:bg-rose-950/35 transition border-b border-rose-950/30"
           >
             Portfolio
           </Link>
           <Link
             href="/contact"
+            onClick={closeMobileMenu}
             className="text-rose-200 hover:text-rose-400 text-base font-medium py-2.5 px-2 rounded-lg hover:bg-rose-950/35 transition border-b border-rose-950/30"
           >
             Contact
@@ -135,6 +146,7 @@ export default function Navbar() {
           <div className="pt-2">
             <Link
               href="/contact"
+              onClick={closeMobileMenu}
               className="block text-center bg-gradient-to-r from-rose-600 to-red-600 text-white px-4 py-3 rounded-xl text-sm font-semibold shadow-lg shadow-rose-950/50"
             >
               Get Started
