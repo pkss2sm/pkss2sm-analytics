@@ -11,22 +11,38 @@ export default function Navbar() {
       <div className="w-full px-6 md:px-12 py-4 flex justify-between items-center relative z-20">
         
         {/* Brand Logo & Name */}
-        <div className="flex items-center gap-3.5">
-          <div className="h-10 px-3 rounded-xl bg-gradient-to-br from-rose-600/40 to-red-600/30 border border-rose-500/50 flex items-center gap-2 shadow-lg shadow-rose-950/60 backdrop-blur-sm relative overflow-hidden group">
-            <div className="absolute inset-0 bg-rose-500/10 group-hover:bg-rose-500/20 transition" />
-            <svg className="w-4 h-4 text-rose-400 relative z-10 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <circle cx="12" cy="12" r="3" />
-              <path d="M12 2v4m0 12v4M2 12h4m12 0h4" />
-            </svg>
-            <span className="text-xs font-extrabold tracking-wider text-rose-100 relative z-10 font-mono">
+      <div className="flex items-center gap-3">
+        {/* Custom SVG Data/Analytics Node Logo */}
+        <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-600/30 to-red-600/20 border border-rose-500/40 flex items-center justify-center shadow-lg shadow-rose-950/50 backdrop-blur-sm">
+          <svg className="w-5 h-5 text-rose-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+            <line x1="12" y1="22.08" x2="12" y2="12"></line>
+          </svg>
+        </div>
+
+        {/* লোগো সেশন (আপনার নতুন ডিজাইন আইডিয়া অনুযায়ী) */}
+        <Link href="/" className="flex flex-col group cursor-pointer">
+          <div className="flex items-center gap-1 text-2xl font-extrabold tracking-wider">
+            {/* PKSS অংশ - মেটালিক ও ডিপ ব্লু গ্রেডিয়েন্ট */}
+            <span className="bg-gradient-to-r from-slate-200 via-blue-400 to-slate-400 bg-clip-text text-transparent drop-shadow-sm">
               PKSS
             </span>
+            {/* মাঝখানের '2' এবং গ্রাফিক্যাল নোট */}
+            <span className="text-[#ff5722] font-black text-xl px-0.5 animate-pulse">
+              2
+            </span>
+            {/* SM অংশ - সায়ান ও ডিপ ব্লু গ্লো ইফেক্ট */}
+            <span className="bg-gradient-to-r from-cyan-400 via-teal-300 to-blue-500 bg-clip-text text-transparent drop-shadow-md">
+              SM
+            </span>
           </div>
-
-          <div className="text-xl font-bold tracking-wider text-rose-50">
-            PKSS2SM<span className="text-rose-500 animate-pulse">.</span>
-          </div>
-        </div>
+          {/* সাব-টাইটেল বা ট্যাগলাইন */}
+          <span className="text-[9px] tracking-[0.2em] text-zinc-400 font-medium uppercase">
+            Analytics
+          </span>
+        </Link>
+      </div>
 
         {/* Desktop Navigation Links (Full Width View for Laptops/Tablets) */}
         <nav className="hidden md:flex gap-10 text-sm font-medium text-rose-200/70">
